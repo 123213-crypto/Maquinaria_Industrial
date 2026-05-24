@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Siembra y Fertilización</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA EL MODAL */
+        .modal-estilo {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-estilo::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        #modalImagen {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #modalTitulo {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        #modalPrecio {
+            color: #1b5e20;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #modalDescripcion {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-cerrar {
+            background-color: #332e7d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arados Agrícolas</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tractores.html">Tractores</a>
+        <a href="cosechadoras.html">Cosechadoras</a>
+        <a href="arados.html">Arados</a>
+        <a href="siemyfert.html">Siembra y Fertilización</a>
+        <a href="proycuid.html">Cuidado</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion" style="text-align: center; margin-top: 30px; font-size: 32px;">Siembra y Fertilización</h2>
+
+<section class="contenido">
+
+    <div class="card" onclick="abrirModal(this, 'Sembradoras de precisión', '100 HP - $250,000 MXN', 'Diseñadas para colocar la semilla a distancias exactas.')">
+        <div class="image-container"><img src="img/semb.png" alt="Tractor"></div>
+        <h3>Sembradoras de precisión</h3>
+        <p>100 HP - $250,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Sembradoras a chorrillo', '120 HP - $300,000 MXN', 'Ideales para cultivos de cereales y granos pequeños.')">
+        <div class="image-container"><img src="img/chorri.png" alt="Tractor"></div>
+        <h3>Sembradoras a chorrillo</h3>
+        <p>120 HP - $300,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Sembradoras de siembra directa', '130 HP - $320,000 MXN', 'Permite sembrar sin necesidad de labranza previa.')">
+        <div class="image-container"><img src="img/chorri1.png" alt="Tractor"></div>
+        <h3>Sembradoras de siembra directa</h3>
+        <p>130 HP - $320,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Sembradoras neumáticas', '150 HP - $400,000 MXN', 'Sistema de distribución de semillas por aire de alta precisión.')">
+        <div class="image-container"><img src="img/chorri2.png" alt="Tractor"></div>
+        <h3>Sembradoras neumáticas</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Sembradoras a voleo', '150 HP - $400,000 MXN', 'Distribución uniforme de semillas sobre la superficie del suelo.')">
+        <div class="image-container"><img src="img/chorri3.png" alt="Tractor"></div>
+        <h3>Sembradoras a voleo</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Abonadoras centrífugas', '150 HP - $400,000 MXN', 'Distribución eficiente de abonos granulares.')">
+        <div class="image-container"><img src="img/chorri4.png" alt="Tractor"></div>
+        <h3>Abonadoras centrífugas</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Abonadoras neumáticas', '150 HP - $400,000 MXN', 'Fertilización precisa con sistema de aire.')">
+        <div class="image-container"><img src="img/chorri5.png" alt="Tractor"></div>
+        <h3>Abonadoras neumáticas</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Pulverizadores (Asperjadoras)', '150 HP - $400,000 MXN', 'Equipo para la aplicación de fitosanitarios líquidos.')">
+        <div class="image-container"><img src="img/chorri6.png" alt="Tractor"></div>
+        <h3>Pulverizadores (Asperjadoras)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Inyectores de fertilizantes', '150 HP - $400,000 MXN', 'Aplicación directa de fertilizante en el subsuelo.')">
+        <div class="image-container"><img src="img/chorri7.png" alt="Tractor"></div>
+        <h3>Inyectores de fertilizantes</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cisternas de purín', '150 HP - $400,000 MXN', 'Transporte y distribución de fertilizantes orgánicos líquidos.')">
+        <div class="image-container"><img src="img/chorri8.png" alt="Tractor"></div>
+        <h3>Cisternas de purín</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Esparcidores de abono orgánico', '150 HP - $400,000 MXN', 'Remolques diseñados para esparcir estiércol sólido.')">
+        <div class="image-container"><img src="img/chorri9.png" alt="Tractor"></div>
+        <h3>Esparcidores de abono orgánico</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <!-- ESTE ES EL BLOQUE QUE TE FALTABA -->
+    <dialog id="modalTractor" class="modal-estilo">
+        <img id="modalImagen" src="" alt="Imagen del producto">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalPrecio"></p>
+        <p id="modalDescripcion"></p>
+        <button class="btn-cerrar" onclick="document.getElementById('modalTractor').close()">Cerrar</button>
+    </dialog>
+
+</section>
+
+<footer class="footer-moderno">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>AgroIndustrial</h3>
+            <p>Líderes en soluciones tecnológicas para el campo moderno desde 1995.</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="titulo-contacto">Contáctanos</h4>
+            <div class="social-links">
+                <a href="https://wa.me/525519291312" target="_blank" class="whatsapp"><img src="img/wha.png" alt="WhatsApp"></a>
+                <a href="https://instagram.com/maq_global" target="_blank" class="instagram"><img src="img/ins.png" alt="Instagram"></a>
+                <a href="https://tiktok.com/@tractores.agricol5" target="_blank" class="tiktok"><img src="img/tik.png" alt="TikTok"></a>
+                <a href="mailto:maqglobal20@gmail.com" target="_blank" class="gmail"><img src="img/ma.png" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Maquinaria Industrial Agrícola - Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+// Asegúrate de tener esta función en tu script.js o aquí mismo
+function abrirModal(elemento, titulo, precio, descripcion) {
+    const rutaImagen = elemento.querySelector('img').src;
+    document.getElementById('modalImagen').src = rutaImagen;
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalPrecio').innerText = precio;
+    document.getElementById('modalDescripcion').innerText = descripcion;
+    document.getElementById('modalTractor').showModal();
+}
+</script>
+
+</body>
+</html>

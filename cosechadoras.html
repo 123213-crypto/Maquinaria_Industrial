@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Cosechadoras</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS DEL MODAL */
+        .modal-estilo {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-estilo::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        #modalImagen {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #modalTitulo {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        #modalPrecio {
+            color: #1b5e20;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #modalDescripcion {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-cerrar {
+            background-color: #332e7d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arados Agrícolas</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tractores.html">Tractores</a>
+        <a href="cosechadoras.html">Cosechadoras</a>
+        <a href="arados.html">Arados</a>
+        <a href="siemyfert.html">Siembra y Fertilizacion</a>
+        <a href="proycuid.html">Cuidado</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion" style="text-align: center; margin-top: 30px; font-size: 32px;">Cosechadoras y Recolección</h2>
+
+<section class="contenido">
+
+    <div class="card" onclick="abrirModal(this, 'Cosechadoras combinadas', '100 HP - $250,000 MXN', 'Máquinas versátiles para la siega, trilla y limpieza de granos.')">
+        <div class="image-container"><img src="img/cos.png" alt="Cosechadora"></div>
+        <h3>Cosechadoras combinadas</h3>
+        <p>100 HP - $250,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Trilladoras', '120 HP - $300,000 MXN', 'Especializadas en separar el grano de la paja de forma eficiente.')">
+        <div class="image-container"><img src="img/cos1.png" alt="Cosechadora"></div>
+        <h3>Trilladoras</h3>
+        <p>120 HP - $300,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Desgranadoras', '130 HP - $320,000 MXN', 'Ideales para el procesamiento de maíz y otros granos en campo.')">
+        <div class="image-container"><img src="img/cos2.png" alt="Cosechadora"></div>
+        <h3>Desgranadoras</h3>
+        <p>130 HP - $320,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cabezales especializados', '150 HP - $400,000 MXN', 'Accesorios específicos para diferentes tipos de cultivos y terrenos.')">
+        <div class="image-container"><img src="img/cos3.png" alt="Cosechadora"></div>
+        <h3>Cabezales especializados</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Rastrillos hileradores', '150 HP - $400,000 MXN', 'Agrupan el forraje en hileras uniformes para facilitar su recogida.')">
+        <div class="image-container"><img src="img/cos4.png" alt="Cosechadora"></div>
+        <h3>Rastrillos hileradores</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+    
+    <div class="card" onclick="abrirModal(this, 'Segadoras', '150 HP - $400,000 MXN', 'Corte preciso de forrajes y pastos a gran velocidad.')">
+        <div class="image-container"><img src="img/cos19.png" alt="Cosechadora"></div>
+        <h3>Segadoras</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cabezales especializados', '150 HP - $400,000 MXN', 'Variedad de cabezales para optimizar la cosecha según el grano.')">
+        <div class="image-container"><img src="img/cos20.png" alt="Cosechadora"></div>
+        <h3>Cabezales especializados</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Empacadoras', '150 HP - $400,000 MXN', 'Compactación de paja o forraje en fardos manejables.')">
+        <div class="image-container"><img src="img/cos5.png" alt="Cosechadora"></div>
+        <h3>Empacadoras (Enfardadoras)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Picadoras de forraje', '150 HP - $400,000 MXN', 'Picado fino de cultivos para ensilaje de alta calidad.')">
+        <div class="image-container"><img src="img/cos6.png" alt="Cosechadora"></div>
+        <h3>Picadoras de forraje</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Remolques autocargadores', '150 HP - $400,000 MXN', 'Recogida y transporte automático de forraje picado.')">
+        <div class="image-container"><img src="img/cos7.png" alt="Cosechadora"></div>
+        <h3>Remolques autocargadores</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cosechadoras de papa', '150 HP - $400,000 MXN', 'Extracción suave y limpieza de tubérculos en el campo.')">
+        <div class="image-container"><img src="img/cos8.png" alt="Cosechadora"></div>
+        <h3>Cosechadoras de papa</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Arrancadoras de cebollas', '150 HP - $400,000 MXN', 'Diseñadas para desenterrar y alinear bulbos sin dañarlos.')">
+        <div class="image-container"><img src="img/cos9.png" alt="Cosechadora"></div>
+        <h3>Arrancadoras de cebollas o ajos</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>   
+    
+    <div class="card" onclick="abrirModal(this, 'Cosechadoras de remolacha', '150 HP - $400,000 MXN', 'Recolección mecanizada de alta eficiencia para remolacha azucarera.')">
+        <div class="image-container"><img src="img/cos10.png" alt="Cosechadora"></div>
+        <h3>Cosechadoras de remolacha</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Cosechadoras de caña', '150 HP - $400,000 MXN', 'Potencia máxima para el corte y carga de caña de azúcar.')">
+        <div class="image-container"><img src="img/cos11.png" alt="Cosechadora"></div>
+        <h3>Cosechadoras de caña de azúcar</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Recolectoras de algodón', '150 HP - $400,000 MXN', 'Sistema de succión y compactación para fibra de algodón.')">
+        <div class="image-container"><img src="img/cos12.png" alt="Cosechadora"></div>
+        <h3>Recolectoras de algodón</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Vibradores de troncos', '150 HP - $400,000 MXN', 'Recolección de frutos secos y aceitunas mediante vibración.')">
+        <div class="image-container"><img src="img/cos13.png" alt="Cosechadora"></div>
+        <h3>Vibradores de troncos</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Plataformas de recolección', '150 HP - $400,000 MXN', 'Plataformas elevadoras para facilitar la cosecha manual de frutos.')">
+        <div class="image-container"><img src="img/cos14.png" alt="Cosechadora"></div>
+        <h3>Plataformas de recolección</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Cosechadoras de uva', '150 HP - $400,000 MXN', 'Vendimiadoras autopropulsadas de alta precisión.')">
+        <div class="image-container"><img src="img/cos15.png" alt="Cosechadora"></div>
+        <h3>Cosechadoras de uva (Vendimiadoras)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Tolvas autodescargables', '150 HP - $400,000 MXN', 'Logística eficiente para el transporte de grano al borde del campo.')">
+        <div class="image-container"><img src="img/cos16.png" alt="Cosechadora"></div>
+        <h3>Tolvas autodescargables</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Alzadoras de caña', '150 HP - $400,000 MXN', 'Carga rápida de caña cortada hacia los camiones de transporte.')">
+        <div class="image-container"><img src="img/cos17.png" alt="Cosechadora"></div>
+        <h3>Alzadoras de caña</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+        
+    <div class="card" onclick="abrirModal(this, 'Extractoras de silo', '150 HP - $400,000 MXN', 'Extracción limpia de forraje almacenado en silos de bolsa.')">
+        <div class="image-container"><img src="img/cos18.png" alt="Cosechadora"></div>
+        <h3>Extractoras de silo</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <!-- MODAL -->
+    <dialog id="modalTractor" class="modal-estilo">
+        <img id="modalImagen" src="" alt="Imagen de cosecha">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalPrecio"></p>
+        <p id="modalDescripcion"></p>
+        <button class="btn-cerrar" onclick="document.getElementById('modalTractor').close()">Cerrar</button>
+    </dialog>
+
+</section>
+
+<footer class="footer-moderno">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>AgroIndustrial</h3>
+            <p>Líderes en soluciones tecnológicas para el campo moderno desde 1995.</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="titulo-contacto">Contáctanos</h4>
+            <div class="social-links">
+                <a href="https://wa.me/525519291312" target="_blank" class="whatsapp"><img src="img/wha.png" alt="WhatsApp"></a>
+                <a href="https://instagram.com/maq_global" target="_blank" class="instagram"><img src="img/ins.png" alt="Instagram"></a>
+                <a href="https://tiktok.com/@tractores.agricol5" target="_blank" class="tiktok"><img src="img/tik.png" alt="TikTok"></a>
+                <a href="mailto:maqglobal20@gmail.com" target="_blank" class="gmail"><img src="img/ma.png" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Maquinaria Industrial Agrícola - Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+function abrirModal(elemento, titulo, precio, descripcion) {
+    const rutaImagen = elemento.querySelector('img').src;
+    document.getElementById('modalImagen').src = rutaImagen;
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalPrecio').innerText = precio;
+    document.getElementById('modalDescripcion').innerText = descripcion;
+    document.getElementById('modalTractor').showModal();
+}
+</script>
+
+</body>
+</html>

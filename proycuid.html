@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Cuidado y Mantenimiento</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS DEL MODAL */
+        .modal-estilo {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-estilo::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        #modalImagen {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #modalTitulo {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        #modalPrecio {
+            color: #1b5e20;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #modalDescripcion {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-cerrar {
+            background-color: #332e7d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arados Agrícolas</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tractores.html">Tractores</a>
+        <a href="cosechadoras.html">Cosechadoras</a>
+        <a href="arados.html">Arados</a>
+        <a href="siemyfert.html">Siembra y Fertilizacion</a>
+        <a href="proycuid.html">Cuidado</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion" style="text-align: center; margin-top: 30px; font-size: 32px;">Cuidado y Protección de Cultivos</h2>
+
+<section class="contenido">
+
+    <div class="card" onclick="abrirModal(this, 'Pulverizadores', '100 HP - $250,000 MXN', 'Equipo ideal para la aplicación precisa de fitosanitarios.')">
+        <div class="image-container"><img src="img/sol.png" alt="Equipo"></div>
+        <h3>Pulverizadores</h3>
+        <p>100 HP - $250,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Atomizadores', '120 HP - $300,000 MXN', 'Especiales para tratamientos en frutales y cultivos arbóreos.')">
+        <div class="image-container"><img src="img/sol1.png" alt="Equipo"></div>
+        <h3>Atomizadores</h3>
+        <p>120 HP - $300,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Nebulizadores', '130 HP - $320,000 MXN', 'Generan gotas ultra finas para una cobertura total en invernaderos.')">
+        <div class="image-container"><img src="img/sol2.png" alt="Equipo"></div>
+        <h3>Nebulizadores</h3>
+        <p>130 HP - $320,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Espolvoreadores', '150 HP - $400,000 MXN', 'Para la aplicación de productos en polvo de forma uniforme.')">
+        <div class="image-container"><img src="img/sol3.png" alt="Equipo"></div>
+        <h3>Espolvoreadores</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cultivadoras', '150 HP - $400,000 MXN', 'Remueve el suelo para eliminar malezas y mejorar la aireación.')">
+        <div class="image-container"><img src="img/sol4.png" alt="Equipo"></div>
+        <h3>Cultivadoras</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Escardadoras', '150 HP - $400,000 MXN', 'Eliminación mecánica de malas hierbas entre las filas del cultivo.')">
+        <div class="image-container"><img src="img/sol5.png" alt="Equipo"></div>
+        <h3>Escardadoras</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Desmalezadoras', '150 HP - $400,000 MXN', 'Máquinas potentes para limpieza de terrenos y control de vegetación.')">
+        <div class="image-container"><img src="img/sol6.png" alt="Equipo"></div>
+        <h3>Desmalezadoras (o desbrozadoras)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Drones agrícolas', '150 HP - $400,000 MXN', 'Alta tecnología para aspersión dirigida y monitoreo de salud del cultivo.')">
+        <div class="image-container"><img src="img/sol7.png" alt="Equipo"></div>
+        <h3>Drones agrícolas</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Pivotes centrales de riego', '150 HP - $400,000 MXN', 'Sistemas automáticos de riego circular para grandes extensiones.')">
+        <div class="image-container"><img src="img/sol8.png" alt="Equipo"></div>
+        <h3>Pivotes centrales de riego</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cañones de riego', '150 HP - $400,000 MXN', 'Riego por aspersión de largo alcance para terrenos irregulares.')">
+        <div class="image-container"><img src="img/sol9.png" alt="Equipo"></div>
+        <h3>Cañones de riego</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Equipos de fertirrigación', '150 HP - $400,000 MXN', 'Sistemas para aplicar nutrientes directamente a través del riego.')">
+        <div class="image-container"><img src="img/sol10.png" alt="Equipo"></div>
+        <h3>Equipos de fertirrigación</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Quemadores de maleza', '150 HP - $400,000 MXN', 'Control térmico de malas hierbas sin químicos.')">
+        <div class="image-container"><img src="img/sol11.png" alt="Equipo"></div>
+        <h3>Quemadores de maleza</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Deshojadoras', '150 HP - $400,000 MXN', 'Especiales para viñedos, mejoran la exposición solar del fruto.')">
+        <div class="image-container"><img src="img/sol12.png" alt="Equipo"></div>
+        <h3>Deshojadoras</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Poda mecánica', '150 HP - $400,000 MXN', 'Agiliza las labores de poda en cultivos intensivos y frutales.')">
+        <div class="image-container"><img src="img/sol13.png" alt="Equipo"></div>
+        <h3>Poda mecánica</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <!-- MODAL -->
+    <dialog id="modalTractor" class="modal-estilo">
+        <img id="modalImagen" src="" alt="Producto">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalPrecio"></p>
+        <p id="modalDescripcion"></p>
+        <button class="btn-cerrar" onclick="document.getElementById('modalTractor').close()">Cerrar</button>
+    </dialog>
+
+</section>
+
+<footer class="footer-moderno">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>AgroIndustrial</h3>
+            <p>Líderes en soluciones tecnológicas para el campo moderno desde 1995.</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="titulo-contacto">Contáctanos</h4>
+            <div class="social-links">
+                <a href="https://wa.me/525519291312" target="_blank" class="whatsapp"><img src="img/wha.png" alt="WhatsApp"></a>
+                <a href="https://instagram.com/maq_global" target="_blank" class="instagram"><img src="img/ins.png" alt="Instagram"></a>
+                <a href="https://tiktok.com/@tractores.agricol5" target="_blank" class="tiktok"><img src="img/tik.png" alt="TikTok"></a>
+                <a href="mailto:maqglobal20@gmail.com" target="_blank" class="gmail"><img src="img/ma.png" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Maquinaria Industrial Agrícola - Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+function abrirModal(elemento, titulo, precio, descripcion) {
+    const rutaImagen = elemento.querySelector('img').src;
+    document.getElementById('modalImagen').src = rutaImagen;
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalPrecio').innerText = precio;
+    document.getElementById('modalDescripcion').innerText = descripcion;
+    document.getElementById('modalTractor').showModal();
+}
+</script>
+
+</body>
+</html>

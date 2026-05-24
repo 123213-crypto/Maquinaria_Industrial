@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Arados Agrícolas</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS DEL MODAL */
+        .modal-estilo {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-estilo::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        #modalImagen {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #modalTitulo {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        #modalPrecio {
+            color: #1b5e20;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #modalDescripcion {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-cerrar {
+            background-color: #332e7d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arados Agrícolas</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tractores.html">Tractores</a>
+        <a href="cosechadoras.html">Cosechadoras</a>
+        <a href="arados.html">Arados</a>
+        <a href="siemyfert.html">Siembra y Fertilizacion</a>
+        <a href="proycuid.html">Cuidado</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion" style="text-align: center; margin-top: 30px; font-size: 32px;">Arados y Labranza</h2>
+
+<section class="contenido">
+
+    <div class="card" onclick="abrirModal(this, 'Arado de Vertedera', '100 HP - $250,000 MXN', 'Ideal para voltear la tierra y enterrar rastrojos profundamente.')">
+        <div class="image-container"><img src="img/Aravertedera.png" alt="Arado"></div>
+        <h3>Vertedera</h3>
+        <p>100 HP - $250,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Arado de Cincel', '120 HP - $300,000 MXN', 'Rompe las capas compactas del suelo sin voltear la tierra.')">
+        <div class="image-container"><img src="img/Aracincel.png" alt="Arado"></div>
+        <h3>Cincel</h3>
+        <p>120 HP - $300,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Arado de Discos', '130 HP - $320,000 MXN', 'Especial para terrenos pedregosos, con raíces o suelos muy secos.')">
+        <div class="image-container"><img src="img/Aradiscos.png" alt="Arado"></div>
+        <h3>Discos</h3>
+        <p>130 HP - $320,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Arado Rotativo', '150 HP - $400,000 MXN', 'Pulveriza la tierra dejando una cama de siembra perfecta en una sola pasada.')">
+        <div class="image-container"><img src="img/Ararotativo.png" alt="Arado"></div>
+        <h3>Rotativo</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Arado Topo', '150 HP - $400,000 MXN', 'Mejora el drenaje del suelo creando galerías subterráneas.')">
+        <div class="image-container"><img src="img/Aratopo.png" alt="Arado"></div>
+        <h3>Topo</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <!-- MODAL -->
+    <dialog id="modalTractor" class="modal-estilo">
+        <img id="modalImagen" src="" alt="Imagen de labranza">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalPrecio"></p>
+        <p id="modalDescripcion"></p>
+        <button class="btn-cerrar" onclick="document.getElementById('modalTractor').close()">Cerrar</button>
+    </dialog>
+
+</section>
+
+<footer class="footer-moderno">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>AgroIndustrial</h3>
+            <p>Líderes en soluciones tecnológicas para el campo moderno desde 1995.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Contáctanos</h4>
+            <div class="social-links">
+                <a href="https://wa.me/525519291312" target="_blank"><img src="img/wha.png" alt="WhatsApp"></a>
+                <a href="https://instagram.com/maq_global" target="_blank"><img src="img/ins.png" alt="Instagram"></a>
+                <a href="https://tiktok.com/@tractores.agricol5" target="_blank"><img src="img/tik.png" alt="TikTok"></a>
+                <a href="mailto:maqglobal20@gmail.com" target="_blank"><img src="img/ma.png" alt="Gmail"></a>
+            </div>
+        </div>
+    </div> 
+    <div class="footer-bottom">
+        <p>&copy; 2024 Maquinaria Industrial Agrícola - Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+function abrirModal(elemento, titulo, precio, descripcion) {
+    const rutaImagen = elemento.querySelector('img').src;
+    document.getElementById('modalImagen').src = rutaImagen;
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalPrecio').innerText = precio;
+    document.getElementById('modalDescripcion').innerText = descripcion;
+    document.getElementById('modalTractor').showModal();
+}
+</script>
+
+</body>
+</html>

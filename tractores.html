@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Tractores Agrícolas</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS DEL MODAL */
+        .modal-estilo {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .modal-estilo::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        #modalImagen {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #modalTitulo {
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        #modalPrecio {
+            color: #1b5e20;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        #modalDescripcion {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .btn-cerrar {
+            background-color: #332e7d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Arados Agrícolas</h1>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="tractores.html">Tractores</a>
+        <a href="cosechadoras.html">Cosechadoras</a>
+        <a href="arados.html">Arados</a>
+        <a href="siemyfert.html">Siembra y Fertilizacion</a>
+        <a href="proycuid.html">Cuidado</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion" style="text-align: center; margin-top: 30px; font-size: 32px;">Tractores Agrícolas</h2>
+
+<section class="contenido">
+    
+    <div class="card" onclick="abrirModal(this, 'Tractores de ruedas (Estándar)', '100 HP - $250,000 MXN', 'Ideal para terrenos firmes y transporte.')">
+        <div class="image-container"><img src="img/tra.png" alt="Tractor"></div>
+        <h3>Tractores de ruedas (Estándar)</h3>
+        <p>100 HP - $250,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Tractores de cadenas (Orugas)', '120 HP - $300,000 MXN', 'Máxima tracción en suelos blandos o con mucho fango.')">
+        <div class="image-container"><img src="img/tra1.png" alt="Tractor"></div>
+        <h3>Tractores de cadenas (Orugas)</h3>
+        <p>120 HP - $300,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Tractores fruteros o viñederos', '130 HP - $320,000 MXN', 'Diseño estrecho para trabajar entre hileras de árboles.')">
+        <div class="image-container"><img src="img/tra2.png" alt="Tractor"></div>
+        <h3>Tractores fruteros o viñederos</h3>
+        <p>130 HP - $320,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Tractores de perfil bajo', '150 HP - $400,000 MXN', 'Especial para invernaderos o zonas con techos bajos.')">
+        <div class="image-container"><img src="img/tra3.png" alt="Tractor"></div>
+        <h3>Tractores de perfil bajo</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Tractores articulados', '150 HP - $400,000 MXN', 'Gran maniobrabilidad en giros cerrados.')">
+        <div class="image-container"><img src="img/tra4.png" alt="Tractor"></div>
+        <h3>Tractores articulados</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Motocultores', '150 HP - $400,000 MXN', 'Control manual para pequeñas parcelas y huertos.')">
+        <div class="image-container"><img src="img/tra5.png" alt="Tractor"></div>
+        <h3>Motocultores (Tractores de un solo eje)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Minitractores', '150 HP - $400,000 MXN', 'Compactos pero potentes para mantenimiento de áreas verdes.')">
+        <div class="image-container"><img src="img/tra6.png" alt="Tractor"></div>
+        <h3>Minitractores</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Vehículos utilitarios (ATV / UTV)', '150 HP - $400,000 MXN', 'Versatilidad para transporte rápido en el campo.')">
+        <div class="image-container"><img src="img/tra7.png" alt="Tractor"></div>
+        <h3>Vehículos utilitarios (ATV / UTV)</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Cargadoras telescópicas', '150 HP - $400,000 MXN', 'Perfectas para carga y movimiento de pacas o materiales.')">
+        <div class="image-container"><img src="img/tra8.png" alt="Tractor"></div>
+        <h3>Cargadoras telescópicas</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <div class="card" onclick="abrirModal(this, 'Tractores autónomos', '150 HP - $400,000 MXN', 'Tecnología GPS para trabajar sin conductor.')">
+        <div class="image-container"><img src="img/tra9.png" alt="Tractor"></div>
+        <h3>Tractores autónomos</h3>
+        <p>150 HP - $400,000 MXN</p>
+    </div>
+
+    <!-- MODAL -->
+    <dialog id="modalTractor" class="modal-estilo">
+        <img id="modalImagen" src="" alt="Tractor">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalPrecio"></p>
+        <p id="modalDescripcion"></p>
+        <button class="btn-cerrar" onclick="document.getElementById('modalTractor').close()">Cerrar</button>
+    </dialog>
+</section>
+
+<footer class="footer-moderno">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>AgroIndustrial</h3>
+            <p>Líderes en soluciones tecnológicas para el campo moderno desde 1995.</p>
+        </div>
+        <div class="footer-section">
+            <h4 class="titulo-contacto">Contáctanos</h4>
+            <div class="social-links">
+                <a href="https://wa.me/525519291312" target="_blank" class="whatsapp"><img src="img/wha.png" alt="WhatsApp"></a>
+                <a href="https://instagram.com/maq_global" target="_blank" class="instagram"><img src="img/ins.png" alt="Instagram"></a>
+                <a href="https://tiktok.com/@tractores.agricol5" target="_blank" class="tiktok"><img src="img/tik.png" alt="TikTok"></a>
+                <a href="mailto:maqglobal20@gmail.com" target="_blank" class="gmail"><img src="img/ma.png" alt="Gmail"></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Maquinaria Industrial Agrícola - Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script>
+function abrirModal(elemento, titulo, precio, descripcion) {
+    const rutaImagen = elemento.querySelector('img').src;
+    document.getElementById('modalImagen').src = rutaImagen;
+    document.getElementById('modalTitulo').innerText = titulo;
+    document.getElementById('modalPrecio').innerText = precio;
+    document.getElementById('modalDescripcion').innerText = descripcion;
+    document.getElementById('modalTractor').showModal();
+}
+</script>
+
+</body>
+</html>
+
